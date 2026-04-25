@@ -1,0 +1,16 @@
+[project]
+name = "crisis-ml-service"
+version = "0.1.0"
+description = "ML Service for Crisis Report Triage"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]>=0.115.0",
+    "redis>=5.0.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "httpx>=0.27.0",
+]
+
+[tool.uv]
+dev-dependencies = []

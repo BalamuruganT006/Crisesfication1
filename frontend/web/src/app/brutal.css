@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #fafafa;
+  --bg-secondary: #f0f0f0;
+  --bg-dark: #1a1a1a;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-inverse: #ffffff;
+  --accent: #ff3300;
+  --accent-hover: #cc2900;
+  --border: #1a1a1a;
+  --border-light: #cccccc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* Brutalist Button */
+.brutal-btn {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border: 3px solid var(--border);
+  padding: 12px 24px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 var(--border);
+  transition: all 0.1s;
+}
+
+.brutal-btn:hover {
+  background: var(--accent-hover);
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+.brutal-btn:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 var(--border);
+}
+
+/* Brutalist Card */
+.brutal-card {
+  background: white;
+  border: 3px solid var(--border);
+  padding: 24px;
+  box-shadow: 8px 8px 0 var(--border);
+}
+
+/* Brutalist Input */
+.brutal-input {
+  border: 3px solid var(--border);
+  padding: 12px 16px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  width: 100%;
+  background: white;
+  outline: none;
+}
+
+.brutal-input:focus {
+  background: #ffffcc;
+}
+
+.brutal-input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Brutalist Heading */
+.brutal-h1 {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 900;
+  font-size: 48px;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 0.9;
+}
+
+.brutal-h2 {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  font-size: 32px;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.brutal-h3 {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+
+/* Badge */
+.brutal-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 2px solid var(--border);
+  font-weight: bold;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.badge-critical {
+  background: var(--accent);
+  color: white;
+}
+
+.badge-high {
+  background: #ff9900;
+  color: black;
+}
+
+.badge-medium {
+  background: #ffcc00;
+  color: black;
+}
+
+.badge-low {
+  background: #00cc66;
+  color: black;
+}
+
+/* Navigation */
+.nav-item {
+  display: block;
+  padding: 16px 24px;
+  border: 3px solid transparent;
+  border-bottom: 2px solid var(--border);
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: var(--bg-secondary);
+}
+
+.nav-item.active {
+  background: var(--bg-dark);
+  color: white;
+}
+
+/* Stat Box */
+.stat-box {
+  background: var(--bg-dark);
+  color: white;
+  padding: 24px;
+  border: 3px solid var(--border);
+}
+
+.stat-value {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* Table */
+.brutal-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 3px solid var(--border);
+}
+
+.brutal-table th {
+  background: var(--bg-dark);
+  color: white;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  border: 2px solid var(--border);
+}
+
+.brutal-table td {
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  font-size: 14px;
+}
+
+.brutal-table tr:hover {
+  background: var(--bg-secondary);
+}
+
+/* Alert Banner */
+.alert-banner {
+  border: 3px solid var(--border);
+  padding: 16px 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.alert-emergency {
+  background: var(--accent);
+  color: white;
+}
+
+.alert-warning {
+  background: #ffcc00;
+  color: black;
+}
+
+.alert-info {
+  background: #0066ff;
+  color: white;
+}

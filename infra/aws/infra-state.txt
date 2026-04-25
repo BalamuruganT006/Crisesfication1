@@ -1,0 +1,32 @@
+# Crisis Response System - Infrastructure State
+# AWS Account: 136467752579
+# Region: eu-north-1
+# Updated: 2026-04-25
+
+## VPC
+VPC_ID = vpc-01970bc08526ce3bd
+CIDR = 10.0.0.0/16
+
+## Subnets
+SUBNET_1 = subnet-0f197f97802668ecb (eu-north-1a)
+SUBNET_2 = subnet-02f7925fd55c78756 (eu-north-1b)
+
+## ECR Repositories
+ECR_API = 136467752579.dkr.ecr.eu-north-1.amazonaws.com/crisis-response-api
+ECR_ML = 136467752579.dkr.ecr.eu-north-1.amazonaws.com/crisis-response-ml
+
+## ECS
+ECS_CLUSTER = crisis-response-prod
+
+## RDS (Existing - FREE TIER LIMIT REACHED)
+# Existing DB: hinata-db (MySQL 3306)
+# Can't create new RDS - need to upgrade AWS plan
+# Option: Use existing DB or upgrade account
+
+## Security Groups
+RDS_SG = sg-04728632016509df7
+
+## Next Steps
+# 1. Upgrade AWS plan OR use existing DB
+# 2. Deploy ECS services
+# 3. Mobile app

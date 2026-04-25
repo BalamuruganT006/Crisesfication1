@@ -1,0 +1,105 @@
+# Dependencies
+*.egg-info
+/__pycache__/
+*.py[cod]
+*$py.class
+
+# Python venv
+venv/
+.venv/
+env/
+.env/
+pyvenv.py
+
+# Environment
+.env
+.env.local
+.env.*
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Logs
+*.log
+logs/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# AWS
+infra/aws/credentials
+infra/aws/config
+
+# Build
+dist/
+build/
+*.egg
+*.whl
+
+# Node
+node_modules/
+frontend/web/node_modules/
+frontend/mobile/
+
+# Next.js
+.next/
+out/
+frontend/web/.next/
+frontend/web/out/
+
+# Flutter
+.dart_tool/
+.flutter-plugins*
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+android/
+ios/
+
+# Test
+coverage/
+htmlcov/
+.pytest_cache/
+
+# Docker
+*.pid
+
+# Misc
+*.tmp
+*.bak
+*.cache
+
+# Secrets and API keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.secret
+secrets.*
+*credentials*.json
+*service-account*.json
+
+# Known local files containing credentials
+backend/api/.env
+infra/setup-infra.ps1
+infra/deploy.ps1
+infra/aws/configure.ps1
+

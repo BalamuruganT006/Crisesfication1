@@ -1,0 +1,39 @@
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: ../backend/api
+      dockerfile: Dockerfile
+    container_name: crisis-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://crisis_db:crisis_secure_pass@10.0.1.142:3306/crisis_response
+      - REDIS_URL=redis://10.0.1.142:6379
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - DEBUG=true
+    volumes:
+      - ../backend/api:/app
+    network_mode: host
+
+# For local development without external dependencies
+# Uses SQLite - no Docker needed for DB
+  api-local:
+    build:
+      context: ../backend/api
+      dockerfile: Dockerfile
+    container_name: crisis-api-local
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./crisis.db
+      - SECRET_KEY=dev-secret-key
+      - DEBUG=true
+    volumes:
+      - ../backend/api:/app
+      - api-data:/app/data
+    working_dir: /app
+
+volumes:
+  api-data:

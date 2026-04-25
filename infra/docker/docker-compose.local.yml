@@ -1,0 +1,124 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgis/postgis:15-3.4
+    container_name: crisis-postgres
+    environment:
+      POSTGRES_USER: crisis_db
+      POSTGRES_PASSWORD: crisis_secure_pass
+      POSTGRES_DB: crisis_response
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crisis_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - crisis-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: crisis-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - crisis-network
+
+  api:
+    build:
+      context: ../backend/api
+      dockerfile: Dockerfile
+    container_name: crisis-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://crisis_db:crisis_secure_pass@postgres:5432/crisis_response
+      - REDIS_URL=redis://redis:6379
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - DEBUG=true
+      - OPENews_URL=http://openews:8080
+      - USHahidi_URL=http://ushahidi:8081
+      - ML_SERVICE_URL=http://ml-service:8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../backend/api:/app
+      - /app/__pycache__
+      - /app/.pytest_cache
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - crisis-network
+
+  ml-service:
+    build:
+      context: ../backend/ml
+      dockerfile: Dockerfile
+    container_name: crisis-ml
+    ports:
+      - "8001:8001"
+    environment:
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../backend/ml:/app
+    command: python server.py
+    networks:
+      - crisis-network
+
+  web:
+    build:
+      context: ../frontend/web
+      dockerfile: Dockerfile
+    container_name: crisis-web
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://api:8000
+      - NODE_ENV=development
+    depends_on:
+      - api
+    volumes:
+      - ../frontend/web:/app
+      - /app/node_modules
+      - /app/.next
+    command: npm run dev
+    networks:
+      - crisis-network
+
+  mobile-backend:
+    build:
+      context: ../frontend/mobile
+      dockerfile: Dockerfile
+    container_name: crisis-mobile-backend
+    ports:
+      - "8082:8082"
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      - api
+    networks:
+      - crisis-network
+
+networks:
+  crisis-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
